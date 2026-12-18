@@ -4,5 +4,6 @@
   "flashback_true_view.config.perspective": "Play back perspective",
   "flashback_true_view.config.on": "On",
   "flashback_true_view.config.off": "Off",
-  "flashback_true_view.config.hide_minimap": "Hide minimap when exporting"
+  "flashback_true_view.config.hide_minimap": "Hide minimap when exporting",
+  "flashback_true_view.config.hand_animations": "Share hand animations"
 }

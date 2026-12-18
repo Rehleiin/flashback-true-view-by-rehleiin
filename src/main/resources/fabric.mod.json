@@ -3,7 +3,7 @@
   "id": "flashback_true_view",
   "version": "${version}",
   "name": "Flashback True View",
-  "description": "Records your zoom, letterbox bars and camera perspective in Flashback replays and plays them back when you spectate yourself. Can hide Xaero's minimap while exporting.",
+  "description": "Records your zoom, letterbox bars and camera perspective in Flashback replays and plays them back when you spectate yourself. Shares first-person hand animations with mods like Hold My Items, and can hide Xaero's minimap while exporting.",
   "authors": [
     "Rehleiin"
   ],
@@ -28,7 +28,8 @@
   },
   "suggests": {
     "modmenu": "*",
-    "cinematiczoom": "*"
+    "cinematiczoom": "*",
+    "holdmyitems": "*"
   },
   "contact": {
     "sources": "https://github.com/Rehleiin/flashback-true-view-by-rehleiin",

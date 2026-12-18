@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0+26.3
+- Hold My Items support: in first-person replays your hand now shows the held item, mining, swinging and item use (eating, bows, shields)
+- Works with other first-person hand mods that read the same information
+- New option: Share hand animations
+
 ## 1.0.0+26.3
 - First release for Minecraft 26.3
 - Records zoom, Cinematic Zoom letterbox bars and camera perspective into Flashback replays

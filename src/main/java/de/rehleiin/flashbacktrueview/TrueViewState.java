@@ -5,6 +5,10 @@ import com.moulberry.flashback.playback.ReplayServer;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.component.SwingAnimation;
 
 /** Holds what was recorded and what is currently being played back. */
 public final class TrueViewState {
@@ -21,6 +25,11 @@ public final class TrueViewState {
     private static int camera = 0;
 
     private static CameraType savedCameraType;
+
+    private static long clientTicks;
+    private static final long[] recentSwings = new long[4];
+    private static int swingIndex;
+    private static boolean mirroring;
     public static float lastPartialTick;
 
     private TrueViewState() {}
@@ -35,6 +44,7 @@ public final class TrueViewState {
 
     /** Called at the start of every client tick. */
     public static void clientTick() {
+        clientTicks++;
         if (!Flashback.isInReplay()) {
             if (hasData) reset();
             return;
@@ -98,6 +108,52 @@ public final class TrueViewState {
         Minecraft mc = Minecraft.getInstance();
         if (mc != null && mc.options != null) mc.options.setCameraType(savedCameraType);
         savedCameraType = null;
+    }
+
+    /** True while the first-person replay view follows the recording player and hand animations should be shared. */
+    public static boolean shareHandAnimations() {
+        if (!TrueViewConfig.handAnimations() || !followingRecorder()) return false;
+        Minecraft mc = Minecraft.getInstance();
+        CameraType type = mc.options.getCameraType();
+        return type != null && type.isFirstPerson();
+    }
+
+    /** Called when an entity swings; hands the swing on to the viewer so first-person animations see it. */
+    public static void onSwing(Entity entity, InteractionHand hand, SwingAnimation animation, boolean flag) {
+        if (mirroring || !shareHandAnimations()) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || entity == mc.player || entity != Flashback.getSpectatingPlayer()) return;
+        recentSwings[swingIndex] = clientTicks;
+        swingIndex = (swingIndex + 1) % recentSwings.length;
+        mirroring = true;
+        try {
+            mc.player.swing(hand, animation, flag);
+        } finally {
+            mirroring = false;
+        }
+    }
+
+    /**
+     * While the replay viewer looks through the recording player's eyes, questions about
+     * "what is the viewer holding/using" are answered for the recording player instead.
+     */
+    public static LivingEntity handSource(Object entity) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc == null || entity != mc.player || mirroring) return null;
+        if (!shareHandAnimations()) return null;
+        AbstractClientPlayer spectating = Flashback.getSpectatingPlayer();
+        return spectating == entity ? null : spectating;
+    }
+
+    /** The recording player counts as mining while swings keep coming in close succession. */
+    public static boolean recorderMining() {
+        int recent = 0;
+        long newest = Long.MIN_VALUE;
+        for (long t : recentSwings) {
+            if (t > 0 && clientTicks - t <= 16) recent++;
+            if (t > newest) newest = t;
+        }
+        return recent >= 2 && clientTicks - newest <= 8;
     }
 
     private static float clamp01(float f) { return f < 0f ? 0f : (f > 1f ? 1f : f); }

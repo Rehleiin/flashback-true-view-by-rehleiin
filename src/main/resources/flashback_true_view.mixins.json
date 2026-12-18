@@ -3,6 +3,16 @@
   "minVersion": "0.8",
   "package": "de.rehleiin.flashbacktrueview.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["RecorderMixin", "CameraMixin", "MinecraftMixin", "GuiMixin"],
-  "injectors": { "defaultRequire": 1 }
+  "client": [
+    "RecorderMixin",
+    "CameraMixin",
+    "MinecraftMixin",
+    "GuiMixin",
+    "LivingEntityMixin",
+    "LocalPlayerMixin",
+    "GameModeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

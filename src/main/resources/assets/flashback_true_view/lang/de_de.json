@@ -4,5 +4,6 @@
   "flashback_true_view.config.perspective": "Perspektive übernehmen",
   "flashback_true_view.config.on": "An",
   "flashback_true_view.config.off": "Aus",
-  "flashback_true_view.config.hide_minimap": "Minimap beim Export ausblenden"
+  "flashback_true_view.config.hide_minimap": "Minimap beim Export ausblenden",
+  "flashback_true_view.config.hand_animations": "Hand-Animationen übernehmen"
 }
