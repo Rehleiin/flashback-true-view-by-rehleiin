@@ -1,0 +1,8 @@
+{
+  "flashback_true_view.config.title": "Flashback True View",
+  "flashback_true_view.config.zoom": "Play back zoom",
+  "flashback_true_view.config.perspective": "Play back perspective",
+  "flashback_true_view.config.on": "On",
+  "flashback_true_view.config.off": "Off",
+  "flashback_true_view.config.hide_minimap": "Hide minimap when exporting"
+}

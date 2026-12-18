@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "flashback_true_view",
+  "version": "${version}",
+  "name": "Flashback True View",
+  "description": "Records your zoom, letterbox bars and camera perspective in Flashback replays and plays them back when you spectate yourself. Can hide Xaero's minimap while exporting.",
+  "authors": [
+    "Rehleiin"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "de.rehleiin.flashbacktrueview.TrueViewClient"
+    ],
+    "modmenu": [
+      "de.rehleiin.flashbacktrueview.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "flashback_true_view.mixins.json",
+    "flashback_true_view.xaero.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "26.3",
+    "flashback": "*"
+  },
+  "suggests": {
+    "modmenu": "*",
+    "cinematiczoom": "*"
+  },
+  "contact": {
+    "sources": "https://github.com/Rehleiin/flashback-true-view-by-rehleiin",
+    "issues": "https://github.com/Rehleiin/flashback-true-view-by-rehleiin/issues"
+  }
+}

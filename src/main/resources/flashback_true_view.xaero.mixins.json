@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "de.rehleiin.flashbacktrueview.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["XaeroHudMixin"],
+  "injectors": { "defaultRequire": 0 }
+}
