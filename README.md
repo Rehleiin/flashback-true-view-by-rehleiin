@@ -8,6 +8,7 @@ You zoomed in on that perfect sunset. You switched to third person for your epic
 - **Zoom** – any zoom (Cinematic Zoom, spyglass, sprint FOV…), smoothly interpolated
 - **Letterbox bars** from [Cinematic Zoom](https://modrinth.com/mod/cinematic-zoom-(fabric))
 - **Perspective** – first person, third person back, third person front
+- **Boat rowing** – your oars (and arms, with Not Enough Animations or Fresh Animations) move in the replay
 
 ## In the replay
 - Spectate yourself → zoom and perspective play back exactly as recorded
