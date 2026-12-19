@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0+26.3
+- Boat rowing is now recorded: oars move in the replay again, and arm animations from Not Enough Animations or Fresh Animations follow along
+- Works for new recordings
+
 ## 1.1.0+26.3
 - Hold My Items support: in first-person replays your hand now shows the held item, mining, swinging and item use (eating, bows, shields)
 - Works with other first-person hand mods that read the same information

@@ -1,6 +1,8 @@
 package de.rehleiin.flashbacktrueview.mixin;
 
 import com.moulberry.flashback.record.Recorder;
+import de.rehleiin.flashbacktrueview.BoatAction;
+import de.rehleiin.flashbacktrueview.Rowing;
 import de.rehleiin.flashbacktrueview.TrueViewAction;
 import de.rehleiin.flashbacktrueview.TrueViewState;
 import de.rehleiin.flashbacktrueview.ZoomBars;
@@ -22,6 +24,10 @@ public abstract class RecorderMixin {
         final int camera = type == null ? 0 : type.ordinal();
         final float ratio = TrueViewState.liveFovRatio;
         final float bars = ZoomBars.current();
-        ((Recorder) (Object) this).submitCustomTask(writer -> TrueViewAction.write(writer, ratio, bars, camera));
+        final boolean[] oars = Rowing.current();
+        ((Recorder) (Object) this).submitCustomTask(writer -> {
+            TrueViewAction.write(writer, ratio, bars, camera);
+            if (oars != null) BoatAction.write(writer, oars[0], oars[1]);
+        });
     }
 }
