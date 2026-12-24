@@ -15,6 +15,8 @@ You zoomed in on that perfect sunset. You switched to third person for your epic
 - Free camera and keyframes stay untouched
 - Fixes Flashback's front view: the camera actually faces you now (no more holes in the world)
 - Optionally hides Xaero's Minimap while exporting
+- **Seamless Rowing supported:** its hands hold the oars in first-person replays too (recorded with True View 1.2.0 or newer)
+- **Presence Footsteps supported:** footsteps follow the player you spectate and no longer stop partway
 - **Hold My Items supported:** first-person hands show your held item, mining, swinging and eating – just like when you played
 
 ## Settings (Mod Menu)
@@ -35,7 +37,7 @@ Stored in `config/flashback-true-view.properties`.
 ## Requirements
 - Minecraft 26.3, Fabric Loader 0.20+
 - [Flashback](https://modrinth.com/mod/flashback)
-- Optional: Mod Menu, Cinematic Zoom, Xaero's Minimap, Hold My Items
+- Optional: Mod Menu, Cinematic Zoom, Xaero's Minimap, Hold My Items, Seamless Rowing, Presence Footsteps
 
 ## License
 MIT

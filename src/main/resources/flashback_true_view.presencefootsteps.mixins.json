@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "de.rehleiin.flashbacktrueview.mixin.presencefootsteps",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["FootstepsTargetSelectorMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

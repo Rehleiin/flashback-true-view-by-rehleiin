@@ -10,7 +10,8 @@
     "GuiMixin",
     "LivingEntityMixin",
     "LocalPlayerMixin",
-    "GameModeMixin"
+    "GameModeMixin",
+    "ReplayUIMixin"
   ],
   "injectors": {
     "defaultRequire": 1

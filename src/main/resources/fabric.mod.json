@@ -19,7 +19,9 @@
   },
   "mixins": [
     "flashback_true_view.mixins.json",
-    "flashback_true_view.xaero.mixins.json"
+    "flashback_true_view.xaero.mixins.json",
+    "flashback_true_view.seamlessrowing.mixins.json",
+    "flashback_true_view.presencefootsteps.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.17.0",
@@ -29,7 +31,9 @@
   "suggests": {
     "modmenu": "*",
     "cinematiczoom": "*",
-    "holdmyitems": "*"
+    "holdmyitems": "*",
+    "seamlessrowing": "*",
+    "presencefootsteps": "*"
   },
   "contact": {
     "sources": "https://github.com/Rehleiin/flashback-true-view-by-rehleiin",

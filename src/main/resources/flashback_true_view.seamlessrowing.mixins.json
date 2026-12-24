@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "de.rehleiin.flashbacktrueview.mixin.seamlessrowing",
+  "plugin": "de.rehleiin.flashbacktrueview.mixin.seamlessrowing.SeamlessRowingPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["RowingClientMixin", "RemotePlayerMixin", "EntityRenderDispatcherMixin"],
+  "injectors": { "defaultRequire": 0 }
+}
